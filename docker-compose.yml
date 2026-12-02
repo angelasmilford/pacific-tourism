@@ -1,0 +1,24 @@
+services:
+  db:
+    image: postgis/postgis:18-3.7
+    container_name: pacific-tourism-db
+    restart: unless-stopped
+
+    env_file:
+      - .env
+
+    ports:
+      - "127.0.0.1:5433:5432"
+
+    volumes:
+      - db_data:/var/lib/postgresql
+
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+
+volumes:
+  db_data:
