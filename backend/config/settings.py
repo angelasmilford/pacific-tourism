@@ -77,9 +77,19 @@ WSGI_APPLICATION = 'config.wsgi.application'
 # https://docs.djangoproject.com/en/6.1/ref/settings/#databases
 
 DATABASES = {
-    'default': {
-        'ENGINE': 'django.db.backends.sqlite3',
-        'NAME': BASE_DIR / 'db.sqlite3',
+    "default": {
+        "ENGINE": "django.contrib.gis.db.backends.postgis",
+        "NAME": os.getenv("POSTGRES_DB", "pacific_tourism"),
+        "USER": os.getenv("POSTGRES_USER", "pacific_app"),
+        "PASSWORD": os.getenv("POSTGRES_PASSWORD", ""),
+        "HOST": os.getenv(
+            "DJANGO_DB_HOST",
+            os.getenv("POSTGRES_HOST", "db"),
+        ),
+        "PORT": os.getenv(
+            "DJANGO_DB_PORT",
+            os.getenv("POSTGRES_PORT", "5432"),
+        ),
     }
 }
 
