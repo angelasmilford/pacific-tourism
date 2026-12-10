@@ -15,6 +15,25 @@ services:
       timeout: 5s
       retries: 5
       start_period: 30s
+  
+  web:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: pacific-tourism-web
+    command: python manage.py runserver 0.0.0.0:8000
+    volumes:
+      - ./backend:/app
+    ports:
+      - "127.0.0.1:8000:8000"
+    env_file:
+      - .env
+    environment:
+      DJANGO_DB_HOST: db
+      DJANGO_DB_PORT: "5432"
+    depends_on:
+      db:
+        condition: service_healthy
 
 volumes:
   db_data:
