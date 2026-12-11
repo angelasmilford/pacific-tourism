@@ -1,0 +1,2 @@
+country_iso_code,source_name,year,metric,value,unit,destination_slug,notes
+FJI,Development fixture source,2026,development_fixture,1,record,nadi,Temporary fixture; replace with source-documented data.
