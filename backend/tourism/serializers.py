@@ -85,6 +85,19 @@ class DestinationSerializer(serializers.ModelSerializer):
         source="activity_set", many=True, read_only=True
     )
 
+    latitude = serializers.SerializerMethodField()
+    longitude = serializers.SerializerMethodField()
+
+    def get_latitude(self, obj):
+        if not obj.location or not obj.location.point:
+            return None
+        return obj.location.point.y
+
+    def get_longitude(self, obj):
+        if not obj.location or not obj.location.point:
+            return None
+        return obj.location.point.x
+
     class Meta:
         model = Destination
         fields = [
@@ -92,4 +105,5 @@ class DestinationSerializer(serializers.ModelSerializer):
             "summary", "description", "website_url",
             "is_featured", "is_active", "attractions",
             "accommodations", "restaurants", "activities",
+            "latitude", "longitude",
         ]
