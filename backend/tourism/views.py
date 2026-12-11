@@ -5,7 +5,11 @@ from .serializers import CountrySerializer, DestinationSerializer
 
 
 class CountryViewSet(viewsets.ReadOnlyModelViewSet):
-    queryset = Country.objects.filter(is_active=True).order_by("name")
+    queryset = (
+        Country.objects.filter(is_active=True)
+        .prefetch_related("destinations__location")
+        .order_by("name")
+    )
     serializer_class = CountrySerializer
     permission_classes = [permissions.AllowAny]
     lookup_field = "slug"
