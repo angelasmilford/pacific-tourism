@@ -1,3 +1,28 @@
+export type TourismItem = {
+  id: number;
+  name: string;
+  slug: string;
+  location: string | null;
+  description: string;
+  website_url: string;
+  is_featured: boolean;
+  is_active: boolean;
+};
+
+export type Accommodation = TourismItem & {
+  accommodation_type: string;
+};
+
+export type Restaurant = TourismItem & {
+  cuisine: string;
+  price_range: string;
+};
+
+export type Activity = TourismItem & {
+  category: string;
+  duration_minutes: number | null;
+};
+
 export type Destination = {
   id: number;
   name: string;
@@ -9,6 +34,10 @@ export type Destination = {
   website_url: string;
   is_featured: boolean;
   is_active: boolean;
+  attractions: TourismItem[];
+  accommodations: Accommodation[];
+  restaurants: Restaurant[];
+  activities: Activity[];
 };
 
 function getItems(data: Destination[] | { results: Destination[] }) {

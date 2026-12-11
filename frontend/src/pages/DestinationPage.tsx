@@ -57,6 +57,50 @@ export default function DestinationPage() {
           </a>
         )}
       </article>
+
+      <section>
+        <h2>Attractions</h2>
+        {destination.attractions.map((item) => (
+          <article key={item.id}>
+            <h3>{item.name}</h3>
+            <p>{item.description}</p>
+          </article>
+        ))}
+      </section>
+
+      <section>
+        <h2>Accommodations</h2>
+        {destination.accommodations.map((item) => (
+          <article key={item.id}>
+            <h3>{item.name}</h3>
+            <p>{item.accommodation_type}</p>
+            <p>{item.description}</p>
+          </article>
+        ))}
+      </section>
+
+      <section>
+        <h2>Restaurants</h2>
+        {destination.restaurants.map((item) => (
+          <article key={item.id}>
+            <h3>{item.name}</h3>
+            <p>{item.cuisine} · {item.price_range}</p>
+            <p>{item.description}</p>
+          </article>
+        ))}
+      </section>
+
+      <section>
+        <h2>Activities</h2>
+        {destination.activities.map((item) => (
+          <article key={item.id}>
+            <h3>{item.name}</h3>
+            <p>{item.category}</p>
+            <p>{item.duration_minutes} minutes</p>
+            <p>{item.description}</p>
+          </article>
+        ))}
+      </section>
     </main>
   );
 }
