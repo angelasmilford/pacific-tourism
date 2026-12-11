@@ -34,3 +34,23 @@ export async function fetchDestination(id: string): Promise<Destination> {
 
   return response.json();
 }
+
+export type Country = {
+  id: number;
+  name: string;
+  iso_code: string;
+  slug: string;
+  description: string;
+  is_active: boolean;
+  destinations: Destination[];
+};
+
+export async function fetchCountry(slug: string): Promise<Country> {
+  const response = await fetch(`/api/countries/${slug}/`);
+
+  if (!response.ok) {
+    throw new Error(`Could not load country: ${response.status}`);
+  }
+
+  return response.json();
+}
