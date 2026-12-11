@@ -1,4 +1,4 @@
-from rest_framework import permissions, viewsets
+from rest_framework import filters, permissions, viewsets
 
 from .models import Country, Destination
 from .serializers import CountrySerializer, DestinationSerializer
@@ -29,3 +29,11 @@ class DestinationViewSet(viewsets.ReadOnlyModelViewSet):
     )
     serializer_class = DestinationSerializer
     permission_classes = [permissions.AllowAny]
+    filter_backends = [filters.SearchFilter]
+    search_fields = [
+        "name",
+        "summary",
+        "description",
+        "country__name",
+        "location__name",
+    ]
