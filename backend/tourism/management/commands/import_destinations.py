@@ -3,7 +3,7 @@ from pathlib import Path
 import pandas as pd
 from django.core.management.base import BaseCommand, CommandError
 
-from tourism.models import Country, Destination
+from tourism.models import Country, Destination, Location
 
 
 def parse_bool(value, default=True):
@@ -64,6 +64,20 @@ class Command(BaseCommand):
                     f"Row {row_number}: country '{iso_code}' does not exist."
                 ) from error
 
+            location = None
+            location_name = row.get("location_name", "").strip()
+
+            if location_name:
+                try:
+                    location = Location.objects.get(
+                        country=country,
+                        name=location_name,
+                    )
+                except Location.DoesNotExist as error:
+                    raise CommandError(
+                        f"Location does not exist: {location_name}"
+                    ) from error
+
             Destination.objects.update_or_create(
                 country=country,
                 slug=slug,
@@ -80,6 +94,7 @@ class Command(BaseCommand):
                         row.get("is_active"),
                         default=True,
                     ),
+                    "location": location,
                 },
             )
 
