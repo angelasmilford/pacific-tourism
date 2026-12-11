@@ -2,6 +2,7 @@ import { Link, Route, Routes } from "react-router";
 
 import DestinationPage from "./pages/DestinationPage";
 import HomePage from "./pages/HomePage";
+import CountryPage from "./pages/CountryPage";
 
 import "./App.css";
 
@@ -9,7 +10,13 @@ function App() {
   return (
     <>
       <nav className="site-nav">
-        <Link to="/">Pacific Compass</Link>
+        <Link className="brand" to="/">
+          Pacific Compass
+        </Link>
+
+        <Link className="nav-link" to="/countries/fiji">
+          Explore Fiji
+        </Link>
       </nav>
 
       <Routes>
@@ -18,6 +25,7 @@ function App() {
           path="/destinations/:id"
           element={<DestinationPage />}
         />
+        <Route path="/countries/:slug" element={<CountryPage />} />
       </Routes>
     </>
   );
