@@ -44,8 +44,14 @@ function getItems(data: Destination[] | { results: Destination[] }) {
   return Array.isArray(data) ? data : data.results;
 }
 
-export async function fetchDestinations(): Promise<Destination[]> {
-  const response = await fetch("/api/destinations/");
+export async function fetchDestinations(
+  search = "",
+): Promise<Destination[]> {
+  const query = search.trim()
+    ? `?search=${encodeURIComponent(search.trim())}`
+    : "";
+
+  const response = await fetch(`/api/destinations/${query}`);
 
   if (!response.ok) {
     throw new Error(`Could not load destinations: ${response.status}`);

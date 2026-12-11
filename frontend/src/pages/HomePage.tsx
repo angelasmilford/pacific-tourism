@@ -7,11 +7,14 @@ export default function HomePage() {
   const [destinations, setDestinations] = useState<Destination[]>([]);
   const [error, setError] = useState("");
 
+  const [searchInput, setSearchInput] = useState("");
+  const [search, setSearch] = useState("");
+
   useEffect(() => {
-    fetchDestinations()
+    fetchDestinations(search)
       .then(setDestinations)
       .catch((requestError: Error) => setError(requestError.message));
-  }, []);
+  }, [search]);
 
   return (
     <main>
@@ -25,6 +28,39 @@ export default function HomePage() {
         <h2>Fiji destinations</h2>
 
         {error && <p className="error">{error}</p>}
+
+        <form
+          className="search-form"
+          onSubmit={(event) => {
+            event.preventDefault();
+            setSearch(searchInput);
+          }}
+        >
+          <label htmlFor="destination-search">
+            Search destinations
+          </label>
+
+          <input
+            id="destination-search"
+            value={searchInput}
+            onChange={(event) => setSearchInput(event.target.value)}
+            placeholder="Search Fiji destinations"
+          />
+
+          <button type="submit">Search</button>
+
+          {search && (
+            <button
+              type="button"
+              onClick={() => {
+                setSearchInput("");
+                setSearch("");
+              }}
+            >
+              Clear
+            </button>
+          )}
+        </form>
 
         <div className="destination-grid">
           {destinations.map((destination) => (
