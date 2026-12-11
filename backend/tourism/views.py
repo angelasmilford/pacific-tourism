@@ -19,6 +19,12 @@ class DestinationViewSet(viewsets.ReadOnlyModelViewSet):
     queryset = (
         Destination.objects.filter(is_active=True)
         .select_related("country", "location")
+        .prefetch_related(
+            "attraction_set",
+            "accommodation_set",
+            "restaurant_set",
+            "activity_set",
+        )
         .order_by("name")
     )
     serializer_class = DestinationSerializer
