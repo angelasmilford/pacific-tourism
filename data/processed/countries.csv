@@ -1,2 +1,4 @@
 name,iso_code,slug,description,is_active
 Fiji,FJI,fiji,,true
+Samoa,WSM,samoa,,true
+American Samoa,ASM,american-samoa,,true
