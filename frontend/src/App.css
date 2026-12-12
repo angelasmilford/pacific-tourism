@@ -126,3 +126,44 @@ h2 {
 .country-nav a:hover {
   text-decoration: underline;
 }
+
+.assistant-form {
+  display: grid;
+  gap: 0.75rem;
+  margin-bottom: 2rem;
+}
+
+.assistant-form input {
+  padding: 0.8rem;
+  border: 1px solid #99f6e4;
+  border-radius: 0.5rem;
+  font: inherit;
+}
+
+.assistant-form button {
+  width: fit-content;
+  padding: 0.7rem 1rem;
+  border: 0;
+  border-radius: 0.5rem;
+  background: #0f766e;
+  color: white;
+  font: inherit;
+  cursor: pointer;
+}
+
+.assistant-results {
+  display: grid;
+  gap: 1rem;
+}
+
+.source-card {
+  padding: 1.25rem;
+  background: white;
+  border: 1px solid #ccfbf1;
+  border-radius: 0.75rem;
+  box-shadow: 0 8px 24px rgb(15 118 110 / 10%);
+}
+
+.source-card h2 {
+  margin-top: 0.5rem;
+}
