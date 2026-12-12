@@ -1,2 +1,4 @@
 country_iso_code,destination_slug,name,slug,location_name,category,duration_minutes,description,website_url,is_featured,is_active
-FJI,nadi,Nadi Development Activity,nadi-development-activity,Nadi,water activity,60,Development fixture; replace with source-documented data.,,false,true
+FJI,nadi,Sabeto Mud Pools,sabeto-mud-pools,Nadi,nature,,Natural mud pools and thermal pools near Nadi.,https://www.fiji.travel/places-to-go/nadi/locations/top-things-to-do-in-nadi,true,true
+WSM,apia,Mt Vaea Trail,mt-vaea-trail,Apia,hiking,30,Walking trail from Vailima to Robert Louis Stevenson's tomb above Apia.,https://www.samoa.travel/plan-book/activities/mt-vaea/,true,true
+ASM,pago-pago,National Park of American Samoa Hike,national-park-of-american-samoa-hike,Pago Pago,hiking,,Explore trails and visitor experiences in the national park.,https://www.visitamericansamoa.org/things-to-do/,true,true
