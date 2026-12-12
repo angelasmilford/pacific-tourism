@@ -137,3 +137,44 @@ export async function searchAssistant(
 
   return data.results;
 }
+
+export type AssistantSource = {
+  title: string;
+  content: string;
+  distance: number;
+  source: {
+    title: string;
+    publisher: string;
+    url: string;
+  };
+  country: string | null;
+  destination: string | null;
+};
+
+export type AssistantAnswer = {
+  question: string;
+  answer: string;
+  sources: AssistantSource[];
+};
+
+export async function askAssistant(
+  question: string,
+): Promise<AssistantAnswer> {
+  const response = await fetch("/api/assistant/ask/", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({ question }),
+  });
+
+  const data = await response.json();
+
+  if (!response.ok) {
+    throw new Error(
+      data.detail || `Could not generate an answer: ${response.status}`,
+    );
+  }
+
+  return data;
+}

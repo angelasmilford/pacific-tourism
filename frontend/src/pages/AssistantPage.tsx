@@ -1,15 +1,15 @@
 import { useState, type FormEvent } from "react";
 
 import {
-  searchAssistant,
-  type AssistantResult,
+  askAssistant,
+  type AssistantAnswer,
 } from "../api";
 
 export default function AssistantPage() {
   const [question, setQuestion] = useState("");
-  const [results, setResults] = useState<AssistantResult[]>([]);
+  const [answer, setAnswer] = useState<AssistantAnswer | null>(null);
   const [error, setError] = useState("");
-  const [searched, setSearched] = useState(false);
+  const [loading, setLoading] = useState(false);
 
   async function handleSubmit(event: FormEvent) {
     event.preventDefault();
@@ -19,23 +19,25 @@ export default function AssistantPage() {
     }
 
     setError("");
-    setSearched(true);
+    setAnswer(null);
+    setLoading(true);
 
     try {
-      setResults(await searchAssistant(question));
+      setAnswer(await askAssistant(question));
     } catch (requestError) {
       setError((requestError as Error).message);
-      setResults([]);
+    } finally {
+      setLoading(false);
     }
   }
 
   return (
     <main>
       <header className="hero">
-        <p className="eyebrow">Source assistant</p>
-        <h1>Ask about the Pacific</h1>
+        <p className="eyebrow">Pacific Compass</p>
+        <h1>Ask the assistant</h1>
         <p>
-          Search verified tourism records and review their sources.
+          Ask tourism questions and receive source-backed answers.
         </p>
       </header>
 
@@ -51,35 +53,44 @@ export default function AssistantPage() {
           placeholder="What activities are available in Nadi?"
         />
 
-        <button type="submit">Search sources</button>
+        <button type="submit" disabled={loading}>
+          {loading ? "Asking..." : "Ask assistant"}
+        </button>
       </form>
 
       {error && <p className="error">{error}</p>}
 
-      {searched && !error && results.length === 0 && (
-        <p>No matching sources were found.</p>
-      )}
-
-      <section className="assistant-results">
-        {results.map((result) => (
-          <article className="source-card" key={result.title}>
-            <p className="eyebrow">
-              {result.destination || result.country}
-            </p>
-
-            <h2>{result.title}</h2>
-            <p>{result.content}</p>
-
-            <a
-              href={result.source.url}
-              target="_blank"
-              rel="noreferrer"
-            >
-              View source: {result.source.publisher}
-            </a>
+      {answer && (
+        <>
+          <article className="assistant-answer">
+            <h2>Answer</h2>
+            <p>{answer.answer}</p>
           </article>
-        ))}
-      </section>
+
+          <section className="source-list">
+            <h2>Sources</h2>
+
+            {answer.sources.map((source) => (
+              <article className="source-card" key={source.source.url}>
+                <h3>{source.title}</h3>
+
+                <p>
+                  {source.source.publisher}
+                  {source.destination && ` · ${source.destination}`}
+                </p>
+
+                <a
+                  href={source.source.url}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  View source
+                </a>
+              </article>
+            ))}
+          </section>
+        </>
+      )}
     </main>
   );
 }

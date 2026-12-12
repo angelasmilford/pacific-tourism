@@ -14,6 +14,7 @@ class Command(BaseCommand):
 
     def add_arguments(self, parser):
         parser.add_argument("--batch-size", type=int, default=50)
+        parser.add_argument("--force", action="store_true")
 
     def handle(self, *args, **options):
         api_key = os.getenv("OPENAI_API_KEY", "").strip()
@@ -23,38 +24,39 @@ class Command(BaseCommand):
         )
 
         if not api_key or api_key == "your_key_here":
-            raise CommandError(
-                "Set a real OPENAI_API_KEY in .env before embedding."
-            )
+            raise CommandError("OPENAI_API_KEY is not configured.")
 
-        chunks = list(
-            DocumentChunk.objects.filter(
-                embedding__isnull=True,
-                document__is_active=True,
-            )
-            .select_related("document")
-            .order_by("id")
-        )
+        queryset = DocumentChunk.objects.filter(
+            document__is_active=True,
+        ).select_related("document")
+
+        if not options["force"]:
+            queryset = queryset.filter(embedding__isnull=True)
+
+        chunks = list(queryset.order_by("id"))
 
         if not chunks:
-            self.stdout.write("No pending document chunks.")
+            self.stdout.write("No document chunks need embedding.")
             return
 
         client = OpenAI(api_key=api_key)
-        batch_size = options["batch_size"]
-        document_ids = set()
+        document_ids = {chunk.document_id for chunk in chunks}
 
-        for start in range(0, len(chunks), batch_size):
-            batch = chunks[start : start + batch_size]
+        Document.objects.filter(id__in=document_ids).update(
+            status="pending"
+        )
+
+        for start in range(0, len(chunks), options["batch_size"]):
+            batch = chunks[start : start + options["batch_size"]]
 
             response = client.embeddings.create(
                 model=model,
                 input=[chunk.content for chunk in batch],
             )
 
-            embeddings = sorted(response.data, key=lambda item: item.index)
+            results = sorted(response.data, key=lambda item: item.index)
 
-            for chunk, result in zip(batch, embeddings):
+            for chunk, result in zip(batch, results):
                 if len(result.embedding) != EXPECTED_DIMENSIONS:
                     raise CommandError(
                         f"Expected {EXPECTED_DIMENSIONS} dimensions, "
@@ -62,23 +64,19 @@ class Command(BaseCommand):
                     )
 
                 chunk.embedding = result.embedding
-                document_ids.add(chunk.document_id)
+                chunk.embedding_model = model
 
-            DocumentChunk.objects.bulk_update(batch, ["embedding"])
+            DocumentChunk.objects.bulk_update(
+                batch,
+                ["embedding", "embedding_model"],
+            )
 
-        for document_id in document_ids:
-            has_pending_chunks = DocumentChunk.objects.filter(
-                document_id=document_id,
-                embedding__isnull=True,
-            ).exists()
-
-            if not has_pending_chunks:
-                Document.objects.filter(id=document_id).update(
-                    status="embedded"
-                )
+        Document.objects.filter(id__in=document_ids).update(
+            status="embedded"
+        )
 
         self.stdout.write(
             self.style.SUCCESS(
-                f"Embedded {len(chunks)} document chunks."
+                f"Embedded {len(chunks)} chunks with {model}."
             )
         )
