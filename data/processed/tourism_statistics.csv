@@ -1,2 +1,4 @@
 country_iso_code,source_name,year,metric,value,unit,destination_slug,notes
-FJI,Development fixture source,2026,development_fixture,1,record,nadi,Temporary fixture; replace with source-documented data.
+FJI,Fiji visitor arrivals 2025,2025,visitor_arrivals,986367,visitors,,Annual visitor arrivals reported by Fiji Bureau of Statistics.
+WSM,Samoa visitor arrivals 2025,2025,visitor_arrivals,183147,visitors,,Total visitors reported by Samoa Bureau of Statistics.
+ASM,American Samoa tourism factsheet 2023,2023,international_tourist_arrivals,64661,visitors,,International tourist arrivals reported by UN Tourism.
