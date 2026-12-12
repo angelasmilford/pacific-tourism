@@ -1,2 +1,4 @@
 country_iso_code,name,slug,location_name,summary,description,website_url,is_featured,is_active
 FJI,Nadi,nadi,Nadi,,,,"true","true"
+WSM,Apia,apia,Apia,,,,"true","true"
+ASM,Pago Pago,pago-pago,Pago Pago,,,,"true","true"
