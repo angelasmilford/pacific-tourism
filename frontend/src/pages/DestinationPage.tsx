@@ -3,6 +3,8 @@ import { Link, useParams } from "react-router";
 
 import { fetchDestination, type Destination } from "../api";
 
+import DestinationMap from "../components/DestinationMap";
+
 export default function DestinationPage() {
   const { id } = useParams<{ id: string }>();
   const [destination, setDestination] = useState<Destination | null>(null);
@@ -46,6 +48,15 @@ export default function DestinationPage() {
 
         {destination.summary && <p>{destination.summary}</p>}
         {destination.description && <p>{destination.description}</p>}
+
+        {destination.latitude !== null &&
+          destination.longitude !== null && (
+            <DestinationMap
+              name={destination.name}
+              latitude={destination.latitude}
+              longitude={destination.longitude}
+            />
+          )}
 
         {destination.website_url && (
           <a

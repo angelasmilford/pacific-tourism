@@ -38,6 +38,8 @@ export type Destination = {
   accommodations: Accommodation[];
   restaurants: Restaurant[];
   activities: Activity[];
+  latitude: number | null;
+  longitude: number | null;
 };
 
 function getItems(data: Destination[] | { results: Destination[] }) {
