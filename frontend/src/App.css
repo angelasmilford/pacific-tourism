@@ -108,4 +108,5 @@ h2 {
   margin: 1.5rem 0;
   border-radius: 1rem;
   overflow: hidden;
+  min-height: 360px;
 }
