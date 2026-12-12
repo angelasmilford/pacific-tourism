@@ -44,6 +44,8 @@ INSTALLED_APPS = [
     "rest_framework",
     "tourism",
     "accounts.apps.AccountsConfig",
+    'django.contrib.postgres',
+    'assistant',
 ]
 
 MIDDLEWARE = [

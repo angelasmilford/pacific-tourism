@@ -4,6 +4,8 @@ import DestinationPage from "./pages/DestinationPage";
 import HomePage from "./pages/HomePage";
 import CountryPage from "./pages/CountryPage";
 
+import AssistantPage from "./pages/AssistantPage";
+
 import "./App.css";
 
 function App() {
@@ -21,6 +23,8 @@ function App() {
             American Samoa
           </Link>
         </div>
+
+        <Link to="/assistant">Source assistant</Link>
       </nav>
 
       <Routes>
@@ -30,6 +34,7 @@ function App() {
           element={<DestinationPage />}
         />
         <Route path="/countries/:slug" element={<CountryPage />} />
+        <Route path="/assistant" element={<AssistantPage />} />
       </Routes>
     </>
   );

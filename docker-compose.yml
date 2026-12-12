@@ -1,6 +1,9 @@
 services:
   db:
-    image: postgis/postgis:18-3.7
+    build:
+      context: ./database
+      dockerfile: Dockerfile
+    image: pacific-tourism-postgis-pgvector:local
     container_name: pacific-tourism-db
     restart: unless-stopped
     env_file:

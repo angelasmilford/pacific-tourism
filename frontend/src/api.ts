@@ -103,3 +103,78 @@ export async function fetchCountry(slug: string): Promise<Country> {
 
   return response.json();
 }
+
+export type AssistantResult = {
+  title: string;
+  content: string;
+  distance: number;
+  source: {
+    title: string;
+    publisher: string;
+    url: string;
+  };
+  country: string | null;
+  destination: string | null;
+};
+
+export async function searchAssistant(
+  query: string,
+  limit = 5,
+): Promise<AssistantResult[]> {
+  const params = new URLSearchParams({
+    q: query,
+    limit: String(limit),
+  });
+
+  const response = await fetch(`/api/assistant/search/?${params}`);
+
+  if (!response.ok) {
+    throw new Error(`Could not search sources: ${response.status}`);
+  }
+
+  const data: { results: AssistantResult[] } =
+    await response.json();
+
+  return data.results;
+}
+
+export type AssistantSource = {
+  title: string;
+  content: string;
+  distance: number;
+  source: {
+    title: string;
+    publisher: string;
+    url: string;
+  };
+  country: string | null;
+  destination: string | null;
+};
+
+export type AssistantAnswer = {
+  question: string;
+  answer: string;
+  sources: AssistantSource[];
+};
+
+export async function askAssistant(
+  question: string,
+): Promise<AssistantAnswer> {
+  const response = await fetch("/api/assistant/ask/", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({ question }),
+  });
+
+  const data = await response.json();
+
+  if (!response.ok) {
+    throw new Error(
+      data.detail || `Could not generate an answer: ${response.status}`,
+    );
+  }
+
+  return data;
+}
