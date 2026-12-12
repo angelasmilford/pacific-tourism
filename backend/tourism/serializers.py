@@ -10,7 +10,30 @@ from .models import (
 )
 
 
+class CountryDestinationSerializer(serializers.ModelSerializer):
+    location = serializers.StringRelatedField(read_only=True)
+
+    class Meta:
+        model = Destination
+        fields = [
+            "id",
+            "name",
+            "slug",
+            "location",
+            "summary",
+            "description",
+            "website_url",
+            "is_featured",
+            "is_active",
+        ]
+
+
 class CountrySerializer(serializers.ModelSerializer):
+    destinations = CountryDestinationSerializer(
+        many=True,
+        read_only=True,
+    )
+
     class Meta:
         model = Country
         fields = [
@@ -20,6 +43,7 @@ class CountrySerializer(serializers.ModelSerializer):
             "slug",
             "description",
             "is_active",
+            "destinations",
         ]
 
 
