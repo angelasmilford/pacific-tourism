@@ -14,9 +14,13 @@ function App() {
           Pacific Compass
         </Link>
 
-        <Link className="nav-link" to="/countries/fiji">
-          Explore Fiji
-        </Link>
+        <div className="country-nav">
+          <Link to="/countries/fiji">Fiji</Link>
+          <Link to="/countries/samoa">Samoa</Link>
+          <Link to="/countries/american-samoa">
+            American Samoa
+          </Link>
+        </div>
       </nav>
 
       <Routes>

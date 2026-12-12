@@ -42,6 +42,18 @@ export type Destination = {
   longitude: number | null;
 };
 
+export type CountryDestination = {
+  id: number;
+  name: string;
+  slug: string;
+  location: string | null;
+  summary: string;
+  description: string;
+  website_url: string;
+  is_featured: boolean;
+  is_active: boolean;
+};
+
 function getItems(data: Destination[] | { results: Destination[] }) {
   return Array.isArray(data) ? data : data.results;
 }
@@ -79,7 +91,7 @@ export type Country = {
   slug: string;
   description: string;
   is_active: boolean;
-  destinations: Destination[];
+  destinations: CountryDestination[];
 };
 
 export async function fetchCountry(slug: string): Promise<Country> {

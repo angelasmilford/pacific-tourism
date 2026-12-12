@@ -20,12 +20,12 @@ export default function HomePage() {
     <main>
       <header className="hero">
         <p className="eyebrow">Pacific Compass</p>
-        <h1>Explore Fiji</h1>
-        <p>Discover destinations across the Pacific Islands.</p>
+        <h1>Explore the Pacific</h1>
+        <p>Discover destinations across Fiji, Samoa, and American Samoa.</p>
       </header>
 
       <section>
-        <h2>Fiji destinations</h2>
+        <h2>Destinations</h2>
 
         {error && <p className="error">{error}</p>}
 
@@ -44,7 +44,7 @@ export default function HomePage() {
             id="destination-search"
             value={searchInput}
             onChange={(event) => setSearchInput(event.target.value)}
-            placeholder="Search Fiji destinations"
+            placeholder="Search destinations across the Pacific"
           />
 
           <button type="submit">Search</button>

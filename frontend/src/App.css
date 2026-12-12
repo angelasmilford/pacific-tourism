@@ -110,3 +110,19 @@ h2 {
   overflow: hidden;
   min-height: 360px;
 }
+
+.country-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.country-nav a {
+  color: #0f766e;
+  text-decoration: none;
+  font-weight: 700;
+}
+
+.country-nav a:hover {
+  text-decoration: underline;
+}
