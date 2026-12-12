@@ -1,2 +1,4 @@
 country_iso_code,name,slug,location_name,summary,description,website_url,is_featured,is_active
-FJI,Nadi,nadi,Nadi,,,,"true","true"
+FJI,Nadi,nadi,Nadi,Gateway to Fiji's western islands,Nadi is a tourism hub on Fiji's western Viti Levu coast.,https://www.fiji.travel/places-to-go/nadi,true,true
+WSM,Apia,apia,Apia,The capital city of Samoa,Apia is a central base for exploring Samoa's culture and natural attractions.,https://www.samoa.travel/discover/the-islands-of-samoa/upolu-island/apia/,true,true
+ASM,Pago Pago,pago-pago,Pago Pago,The capital harbor city of American Samoa,Pago Pago is a harbor city with cultural and historical visitor experiences.,https://www.visitamericansamoa.org/pago-pago,true,true

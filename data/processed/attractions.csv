@@ -1,2 +1,4 @@
 country_iso_code,destination_slug,name,slug,location_name,category,description,website_url,is_featured,is_active
-FJI,nadi,Nadi Development Attraction,nadi-development-attraction,Nadi,development,Development fixture; replace with source-documented data.,,false,true
+FJI,nadi,Sri Siva Subramaniya Swami Temple,sri-siva-subramaniya-swami-temple,Nadi,cultural site,A cultural and religious landmark in Nadi.,https://www.fiji.travel/places-to-go/nadi/locations/top-things-to-do-in-nadi,true,true
+WSM,apia,Samoa Cultural Village,samoa-cultural-village,Apia,cultural experience,An Apia visitor experience focused on Samoan traditions and crafts.,https://www.samoa.travel/experience/places-to-explore/sites-attractions/,true,true
+ASM,pago-pago,National Park Visitor Center,national-park-visitor-center,Pago Pago,nature and culture,An entry point for learning about the National Park of American Samoa.,https://www.nps.gov/npsa/index.htm,true,true

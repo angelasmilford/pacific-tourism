@@ -1,2 +1,5 @@
 name,publisher,url,retrieved_at,notes
 Development fixture source,Local development,,2026-12-11,Temporary source record for pipeline testing only.
+Nadi destination overview,Tourism Fiji,https://www.fiji.travel/places-to-go/nadi,2026-12-12,Official destination overview for Nadi.
+Apia destination overview,Samoa Tourism Authority,https://www.samoa.travel/discover/the-islands-of-samoa/upolu-island/apia/,2026-12-12,Official destination overview for Apia.
+Pago Pago destination overview,American Samoa Visitors Bureau,https://www.visitamericansamoa.org/pago-pago,2026-12-12,Official destination overview for Pago Pago.
