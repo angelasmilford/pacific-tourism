@@ -1,3 +1,11 @@
+const API_BASE_URL = (
+  import.meta.env.VITE_API_BASE_URL ?? ""
+).replace(/\/$/, "");
+
+function apiUrl(path: string) {
+  return `${API_BASE_URL}${path}`;
+}
+
 export type TourismItem = {
   id: number;
   name: string;
@@ -65,7 +73,7 @@ export async function fetchDestinations(
     ? `?search=${encodeURIComponent(search.trim())}`
     : "";
 
-  const response = await fetch(`/api/destinations/${query}`);
+  const response = await fetch(apiUrl(`/api/destinations/${query}`));
 
   if (!response.ok) {
     throw new Error(`Could not load destinations: ${response.status}`);
@@ -75,7 +83,7 @@ export async function fetchDestinations(
 }
 
 export async function fetchDestination(id: string): Promise<Destination> {
-  const response = await fetch(`/api/destinations/${id}/`);
+  const response = await fetch(apiUrl(`/api/destinations/${id}/`));
 
   if (!response.ok) {
     throw new Error(`Could not load destination: ${response.status}`);
@@ -95,7 +103,7 @@ export type Country = {
 };
 
 export async function fetchCountry(slug: string): Promise<Country> {
-  const response = await fetch(`/api/countries/${slug}/`);
+  const response = await fetch(apiUrl(`/api/countries/${slug}/`));
 
   if (!response.ok) {
     throw new Error(`Could not load country: ${response.status}`);
@@ -126,7 +134,7 @@ export async function searchAssistant(
     limit: String(limit),
   });
 
-  const response = await fetch(`/api/assistant/search/?${params}`);
+  const response = await fetch(apiUrl(`/api/assistant/search/?${params}`));
 
   if (!response.ok) {
     throw new Error(`Could not search sources: ${response.status}`);
@@ -160,7 +168,7 @@ export type AssistantAnswer = {
 export async function askAssistant(
   question: string,
 ): Promise<AssistantAnswer> {
-  const response = await fetch("/api/assistant/ask/", {
+  const response = await fetch(apiUrl("/api/assistant/ask/"), {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
