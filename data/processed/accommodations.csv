@@ -1,2 +1,4 @@
 country_iso_code,destination_slug,name,slug,location_name,accommodation_type,description,website_url,is_featured,is_active
-FJI,nadi,Nadi Development Accommodation,nadi-development-accommodation,Nadi,guesthouse,Development fixture; replace with source-documented data.,,false,true
+FJI,nadi,Fiji Gateway Hotel,fiji-gateway-hotel,Nadi,hotel,Hotel near Nadi International Airport with airport transfer and guest amenities.,https://www.fiji.travel/deals-and-offers/accommodations/fiji-gateway-hotel,true,true
+WSM,apia,Taumeasina Island Resort,taumeasina-island-resort,Apia,resort,Island resort near Apia with hotel rooms villas restaurants and activities.,https://www.samoa.travel/plan-book/samoa-accommodation/taumeasina-island-resort/,true,true
+ASM,pago-pago,Tradewinds Hotel,tradewinds-hotel,Pago Pago,hotel,Hotel accommodation near Pago Pago Airport with gardens and guest amenities.,https://www.visitamericansamoa.org/accommodations,true,true
