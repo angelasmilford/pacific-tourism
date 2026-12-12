@@ -1,2 +1,4 @@
 country_iso_code,name,location_type,latitude,longitude,description
 FJI,Nadi,city,-17.7765,177.4356,Development fixture; replace with source-documented data.
+WSM,Apia,city,-13.83333,-171.76666,Development fixture; replace with source-documented data.
+ASM,Pago Pago,city,-14.28333,-170.68333,Development fixture; replace with source-documented data.
