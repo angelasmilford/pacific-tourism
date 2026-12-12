@@ -13,7 +13,7 @@ function App() {
     <>
       <nav className="site-nav">
         <Link className="brand" to="/">
-          Pacific Compass
+          Pacific Tourism
         </Link>
 
         <div className="country-nav">
