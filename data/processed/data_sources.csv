@@ -1,4 +1,9 @@
 name,publisher,url,retrieved_at,notes
-Development fixture source,Local development,,2026-12-11,Temporary source record for pipeline testing only.
-Samoa development fixture source,Local development,,2026-12-12,Temporary source record for pipeline testing only.
-American Samoa development fixture source,Local development,,2026-12-12,Temporary source record for pipeline testing only.
+Nadi official destination source,Tourism Fiji,https://www.fiji.travel/places-to-go/nadi,2026-12-12,Official destination source.
+Apia official destination source,Samoa Tourism Authority,https://www.samoa.travel/discover/the-islands-of-samoa/upolu-island/apia/,2026-12-12,Official destination source.
+Pago Pago official destination source,American Samoa Visitors Bureau,https://www.visitamericansamoa.org/pago-pago,2026-12-12,Official destination source.
+Suva official destination source,Tourism Fiji,https://www.fiji.travel/places-to-go/suva/locations/suva-the-heartbeat-of-the-pacific,2026-12-14,Official destination source.
+Salelologa official destination source,Samoa Tourism Authority,https://www.samoa.travel/discover/the-islands-of-samoa/savaii-island/,2026-12-14,Official destination source.
+Fiji visitor arrivals 2025,Fiji Bureau of Statistics,https://www.statsfiji.gov.fj/provisional-visitor-arrivals-december-2025/,2026-12-14,Official provisional visitor-arrivals release for 2025.
+Samoa visitor arrivals 2025,Samoa Bureau of Statistics,https://www.sbs.gov.ws/documents/social/International_Arrival_Statistics/2025/Annual_25.pdf,2026-12-14,Official annual international arrival statistics for 2025.
+American Samoa tourism factsheet 2023,UN Tourism,https://wtr.untourism.int/destinations/american-samoa/,2026-12-14,International tourist-arrivals factsheet for 2023.
