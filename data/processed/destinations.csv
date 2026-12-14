@@ -1,4 +1,6 @@
 country_iso_code,name,slug,location_name,summary,description,website_url,is_featured,is_active
-FJI,Nadi,nadi,Nadi,,,,"true","true"
-WSM,Apia,apia,Apia,,,,"true","true"
-ASM,Pago Pago,pago-pago,Pago Pago,,,,"true","true"
+FJI,Nadi,nadi,Nadi,"Gateway to Fiji's western islands.","Nadi is a major tourism hub on Fiji's western side and a gateway to the Mamanuca and Yasawa islands.",https://www.fiji.travel/places-to-go/nadi,true,true
+FJI,Suva,suva,Suva,"Fiji's capital and largest city.","Suva is Fiji's capital and largest city, located on Viti Levu's southeastern coast.",https://www.fiji.travel/places-to-go/suva/locations/suva-the-heartbeat-of-the-pacific,true,true
+WSM,Apia,apia,Apia,"The capital city of Samoa.","Apia is the capital and a cultural hub on Upolu island.",https://www.samoa.travel/discover/the-islands-of-samoa/upolu-island/apia/,true,true
+WSM,Salelologa,salelologa,Salelologa,"The main town and ferry arrival point on Savai'i.","Salelologa is the main town and ferry arrival point on Samoa's Savai'i island.",https://www.samoa.travel/discover/the-islands-of-samoa/savaii-island/,true,true
+ASM,Pago Pago,pago-pago,Pago Pago,"The capital harbor city of American Samoa.","Pago Pago is a harbor city surrounded by mountains and a gateway to American Samoa.",https://www.visitamericansamoa.org/pago-pago,true,true

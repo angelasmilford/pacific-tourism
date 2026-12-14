@@ -1,4 +1,6 @@
 country_iso_code,destination_slug,name,slug,location_name,cuisine,price_range,description,website_url,is_featured,is_active
-FJI,nadi,Nadi Development Restaurant,nadi-development-restaurant,Nadi,local,$$,Development fixture; replace with source-documented data.,,false,true
-WSM,apia,Apia Development Restaurant,apia-development-restaurant,Apia,local,$$,Development fixture; replace with source-documented data.,,false,true
-ASM,pago-pago,Pago Pago Development Restaurant,pago-pago-development-restaurant,Pago Pago,local,$$,Development fixture; replace with source-documented data.,,false,true
+FJI,nadi,Vaka Restaurant,vaka-restaurant,Nadi,local,$$,"A local dining option in Nadi.",https://www.fiji.travel/places-to-go/nadi/places/vaka-restaurant,false,true
+FJI,suva,Waterfall Bar & Restaurant,waterfall-bar-restaurant,Suva,"Western and Fijian",$$,"A poolside restaurant and bar at Suva Motor Inn.",https://www.fiji.travel/deals-and-offers/accommodations/suva-motor-inn,false,true
+WSM,apia,Roko's Restaurant,rokos-restaurant,Apia,local,$$,"A local dining option in Apia.",https://www.samoa.travel/plan-book/activities/rokos-restaurant/,false,true
+WSM,salelologa,CC's Restaurant and Bar,ccs-restaurant-and-bar,Salelologa,Samoan,$$,"A restaurant and bar at Lusia's Lagoon Chalets.",https://www.samoa.travel/plan-book/samoa-accommodation/lusias-lagoon-chalets/,false,true
+ASM,pago-pago,Fia Fia Seafood Restaurant,fia-fia-seafood-restaurant,Pago Pago,seafood,$$,"A seafood dining option in Pago Pago.",https://www.wpcouncil.org/wp-content/uploads/2025/01/WPRFMC-American-Samoa-Cultural-Protocols.pdf,false,true

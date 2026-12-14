@@ -1,4 +1,6 @@
 country_iso_code,destination_slug,name,slug,location_name,category,duration_minutes,description,website_url,is_featured,is_active
-FJI,nadi,Nadi Development Activity,nadi-development-activity,Nadi,water activity,60,Development fixture; replace with source-documented data.,,false,true
-WSM,apia,Apia Development Activity,apia-development-activity,Apia,water activity,60,Development fixture; replace with source-documented data.,,false,true
-ASM,pago-pago,Pago Pago Development Activity,pago-pago-development-activity,Pago Pago,water activity,60,Development fixture; replace with source-documented data.,,false,true
+FJI,nadi,Sabeto Mud Pools,sabeto-mud-pools,Nadi,nature and wellness,120,"A nature and wellness experience near Nadi.",https://www.fiji.travel/places-to-go/nadi/locations/top-things-to-do-in-nadi,false,true
+FJI,suva,Colo-i-Suva Forest Park,colo-i-suva-forest-park,Suva,nature and hiking,180,"A rainforest park with walking trails, picnic areas, swimming holes, and birdlife near Suva.",https://www.fiji.travel/places-to-go/suva-and-surrounds/places/colo-i-suva,false,true
+WSM,apia,Mt Vaea Trail,mt-vaea-trail,Apia,hiking,180,"A hiking trail near Apia with views of the surrounding area.",https://www.samoa.travel/plan-book/activities/mt-vaea/,false,true
+WSM,salelologa,Tafua Crater,tafua-crater,Salelologa,nature and bird watching,180,"A crater and forest experience on Savai'i not far from Salelologa.",https://www.samoa.travel/plan-book/activities/tafua-crater/,false,true
+ASM,pago-pago,National Park of American Samoa Hike,national-park-of-american-samoa-hike,Pago Pago,hiking,180,"A hiking experience in the National Park of American Samoa.",https://www.visitamericansamoa.org/things-to-do/,false,true

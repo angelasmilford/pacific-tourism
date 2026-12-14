@@ -1,4 +1,6 @@
 country_iso_code,name,location_type,latitude,longitude,description
-FJI,Nadi,city,-17.7765,177.4356,Development fixture; replace with source-documented data.
-WSM,Apia,city,-13.83333,-171.76666,Development fixture; replace with source-documented data.
-ASM,Pago Pago,city,-14.28333,-170.68333,Development fixture; replace with source-documented data.
+FJI,Nadi,city,-17.7765,177.4356,"A tourism hub in western Fiji."
+FJI,Suva,city,-18.1248,178.4501,"Fiji's capital and largest city on Viti Levu's southeastern coast."
+WSM,Apia,city,-13.83333,-171.76666,"The capital city of Samoa on Upolu island."
+WSM,Salelologa,city,-13.7277,-172.2102,"The main town and ferry arrival point on Savai'i island."
+ASM,Pago Pago,city,-14.28333,-170.68333,"The capital harbor city of American Samoa."

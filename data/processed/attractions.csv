@@ -1,4 +1,6 @@
 country_iso_code,destination_slug,name,slug,location_name,category,description,website_url,is_featured,is_active
-FJI,nadi,Nadi Development Attraction,nadi-development-attraction,Nadi,development,Development fixture; replace with source-documented data.,,false,true
-WSM,apia,Apia Development Attraction,apia-development-attraction,Apia,development,Development fixture; replace with source-documented data.,,false,true
-ASM,pago-pago,Pago Pago Development Attraction,pago-pago-development-attraction,Pago Pago,development,Development fixture; replace with source-documented data.,,false,true
+FJI,nadi,Sri Siva Subramaniya Swami Temple,sri-siva-subramaniya-swami-temple,Nadi,temple,"A Hindu temple and cultural landmark in Nadi.",https://www.fiji.travel/places-to-go/nadi/locations/top-things-to-do-in-nadi,false,true
+FJI,suva,Fiji Museum,fiji-museum,Suva,museum,"Fiji's national museum in Suva's heritage precinct.",https://www.fiji.travel/places-to-go/suva-and-surrounds/locations/a-visit-to-the-fiji-museum-in-suva,false,true
+WSM,apia,Samoa Cultural Village,samoa-cultural-village,Apia,cultural attraction,"A cultural attraction introducing visitors to Samoan traditions and community life.",https://www.samoa.travel/experience/places-to-explore/sites-attractions/,false,true
+WSM,salelologa,Salelologa Market,salelologa-market,Salelologa,market,"A local market near the Salelologa wharf and Savai'i bus terminal.",https://www.samoa.travel/experience/foodies/markets-to-visit/,false,true
+ASM,pago-pago,National Park Visitor Center,national-park-visitor-center,Pago Pago,national park,"A visitor center for learning about the National Park of American Samoa.",https://www.nps.gov/npsa/index.htm,false,true
