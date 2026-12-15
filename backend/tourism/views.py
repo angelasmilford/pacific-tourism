@@ -1,6 +1,8 @@
 from rest_framework import filters, permissions, viewsets
+from rest_framework.response import Response
+from rest_framework.views import APIView
 
-from .models import Country, Destination
+from .models import Country, Destination, TourismStatistic
 from .serializers import CountrySerializer, DestinationSerializer
 
 
@@ -37,3 +39,56 @@ class DestinationViewSet(viewsets.ReadOnlyModelViewSet):
         "country__name",
         "location__name",
     ]
+
+class DashboardStatisticsView(APIView):
+    permission_classes = [permissions.AllowAny]
+
+    def get(self, request):
+        statistics = (
+            TourismStatistic.objects.filter(
+                destination__isnull=True,
+                country__is_active=True,
+            )
+            .select_related("country", "source")
+            .order_by("country__name", "metric", "-year", "-id")
+        )
+
+        latest = {}
+        for statistic in statistics:
+            key = (statistic.country_id, statistic.metric)
+            latest.setdefault(key, statistic)
+
+        countries = {}
+        for statistic in latest.values():
+            country = countries.setdefault(
+                statistic.country_id,
+                {
+                    "name": statistic.country.name,
+                    "iso_code": statistic.country.iso_code,
+                    "year": statistic.year,
+                    "metrics": [],
+                },
+            )
+            country["year"] = max(country["year"], statistic.year)
+            country["metrics"].append(
+                {
+                    "metric": statistic.metric,
+                    "value": float(statistic.value),
+                    "unit": statistic.unit,
+                    "notes": statistic.notes,
+                    "source": {
+                        "name": statistic.source.name,
+                        "publisher": statistic.source.publisher,
+                        "url": statistic.source.url,
+                    },
+                }
+            )
+
+        return Response(
+            {
+                "countries": sorted(
+                    countries.values(),
+                    key=lambda item: item["name"],
+                )
+            }
+        )

@@ -1,4 +1,8 @@
 country_iso_code,source_name,year,metric,value,unit,destination_slug,notes
-FJI,Fiji visitor arrivals 2025,2025,visitor_arrivals,986367,visitors,,Fiji Bureau of Statistics annual visitor-arrivals figure.
-WSM,Samoa visitor arrivals 2025,2025,visitor_arrivals,183147,visitors,,Samoa Bureau of Statistics total visitors figure.
+FJI,Fiji visitor arrivals 2024,2024,visitor_arrivals,982938,visitors,,Fiji Bureau of Statistics provisional annual visitor-arrivals figure.
+FJI,Fiji visitor arrivals 2025,2025,visitor_arrivals,986367,visitors,,Fiji Bureau of Statistics provisional annual visitor-arrivals figure.
+WSM,Samoa visitor arrivals 2024,2024,total_arrivals,251147,arrivals,,Samoa Bureau of Statistics total international arrivals.
+WSM,Samoa visitor arrivals 2024,2024,total_visitors,179590,visitors,,Samoa Bureau of Statistics total visitors.
+WSM,Samoa visitor arrivals 2025,2025,total_arrivals,250984,arrivals,,Samoa Bureau of Statistics total international arrivals.
+WSM,Samoa visitor arrivals 2025,2025,total_visitors,183147,visitors,,Samoa Bureau of Statistics total visitors.
 ASM,American Samoa tourism factsheet 2023,2023,international_tourist_arrivals,64661,visitors,,UN Tourism international tourist-arrivals figure.

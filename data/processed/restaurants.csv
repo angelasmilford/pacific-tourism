@@ -1,6 +1,16 @@
 country_iso_code,destination_slug,name,slug,location_name,cuisine,price_range,description,website_url,is_featured,is_active
 FJI,nadi,Vaka Restaurant,vaka-restaurant,Nadi,local,$$,"A local dining option in Nadi.",https://www.fiji.travel/places-to-go/nadi/places/vaka-restaurant,false,true
+FJI,nadi,Daikoku Japanese Restaurant,daikoku-japanese-restaurant,Nadi,Japanese,$$,"A Japanese restaurant in Nadi.",https://www.fiji.travel/places-to-go/nadi/places/daikoku-japanese-restaurant,false,true
+FJI,nadi,Swagat Authentic Indian Restaurant,swagat-authentic-indian-restaurant,Nadi,Indian,$$,"An Indian restaurant in Nadi serving authentic Indian cuisine.",https://www.fiji.travel/deals-and-offers/experiences/swagat,false,true
 FJI,suva,Waterfall Bar & Restaurant,waterfall-bar-restaurant,Suva,"Western and Fijian",$$,"A poolside restaurant and bar at Suva Motor Inn.",https://www.fiji.travel/deals-and-offers/accommodations/suva-motor-inn,false,true
+FJI,suva,Sirocco Restaurant,sirocco-restaurant,Suva,"Fijian and international",$$$,"A restaurant at Holiday Inn Suva offering local and international flavours.",https://www.fiji.travel/deals-and-offers/accommodations/holiday-inn-suva,false,true
+FJI,suva,Tapa Bar,tapa-bar,Suva,bar,$$,"A bar and dining venue at Holiday Inn Suva.",https://www.fiji.travel/deals-and-offers/accommodations/holiday-inn-suva,false,true
 WSM,apia,Roko's Restaurant,rokos-restaurant,Apia,local,$$,"A local dining option in Apia.",https://www.samoa.travel/plan-book/activities/rokos-restaurant/,false,true
+WSM,apia,Sails Bar and Restaurant,sails-bar-and-restaurant,Apia,seafood,$$$,"A beachfront restaurant on Apia's lagoon and harbour.",https://www.samoa.travel/plan-book/activities/sails-bar-and-restaurant,false,true
+WSM,apia,Amanaki Restaurant,amanaki-restaurant,Apia,seafood,$$,"A harbour-side hotel restaurant serving fresh seafood and casual meals.",https://www.samoa.travel/plan-book/activities/amanaki-restaurant/,false,true
 WSM,salelologa,CC's Restaurant and Bar,ccs-restaurant-and-bar,Salelologa,Samoan,$$,"A restaurant and bar at Lusia's Lagoon Chalets.",https://www.samoa.travel/plan-book/samoa-accommodation/lusias-lagoon-chalets/,false,true
+WSM,salelologa,Amoa Resort Restaurant,amoa-resort-restaurant,Salelologa,"Samoan and Pacific",$$$,"A Savai'i restaurant specialising in locally sourced Samoan and Pacific cuisine.",https://www.samoa.travel/plan-book/activities/amoa-resort-restaurant,false,true
+WSM,salelologa,Netta's Cake Shop,nettas-cake-shop,Salelologa,cafe,$$,"A Savai'i coffee garden and cake shop with hot food and takeaway options.",https://www.samoa.travel/plan-book/activities/nettas-cake-shop/,false,true
 ASM,pago-pago,Fia Fia Seafood Restaurant,fia-fia-seafood-restaurant,Pago Pago,seafood,$$,"A seafood dining option in Pago Pago.",https://www.wpcouncil.org/wp-content/uploads/2025/01/WPRFMC-American-Samoa-Cultural-Protocols.pdf,false,true
+ASM,pago-pago,Fagatogo Marketplace Local Eateries,fagatogo-marketplace-local-eateries,Pago Pago,Samoan,$,"Local eateries at the Fagatogo marketplace serving traditional Samoan dishes.",https://www.visitamericansamoa.org/things-to-do,false,true
+ASM,pago-pago,Tisa's Barefoot Bar,tisas-barefoot-bar,Pago Pago,Samoan,$$,"A traditional coastal bar and dining experience in American Samoa.",https://www.visitamericansamoa.org/alega,false,true

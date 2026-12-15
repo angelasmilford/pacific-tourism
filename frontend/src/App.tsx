@@ -1,31 +1,35 @@
 import { Link, Route, Routes } from "react-router";
 
+import AssistantPage from "./pages/AssistantPage";
+import CountryPage from "./pages/CountryPage";
 import DestinationPage from "./pages/DestinationPage";
 import HomePage from "./pages/HomePage";
-import CountryPage from "./pages/CountryPage";
-
-import AssistantPage from "./pages/AssistantPage";
 
 import "./App.css";
 
 function App() {
   return (
     <>
-      <nav className="site-nav">
-        <Link className="brand" to="/">
-          Pacific Tourism
-        </Link>
-
-        <div className="country-nav">
-          <Link to="/countries/fiji">Fiji</Link>
-          <Link to="/countries/samoa">Samoa</Link>
-          <Link to="/countries/american-samoa">
-            American Samoa
+      <header className="site-header">
+        <nav className="site-nav" aria-label="Primary navigation">
+          <Link className="brand" to="/">
+            <span className="brand-mark">✦</span>
+            <span>Pacific Tourism</span>
           </Link>
-        </div>
 
-        <Link to="/assistant">Source assistant</Link>
-      </nav>
+          <div className="site-nav-links">
+            <Link to="/countries/fiji">Fiji</Link>
+            <Link to="/countries/samoa">Samoa</Link>
+            <Link to="/countries/american-samoa">
+              American Samoa
+            </Link>
+          </div>
+
+          <Link className="nav-assistant" to="/assistant">
+            Source assistant <span aria-hidden="true">↗</span>
+          </Link>
+        </nav>
+      </header>
 
       <Routes>
         <Route path="/" element={<HomePage />} />

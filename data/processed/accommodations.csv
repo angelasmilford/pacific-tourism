@@ -1,6 +1,16 @@
-country_iso_code,destination_slug,name,slug,location_name,accommodation_type,description,website_url,is_featured,is_active
+﻿country_iso_code,destination_slug,name,slug,location_name,accommodation_type,description,website_url,is_featured,is_active
 FJI,nadi,Fiji Gateway Hotel,fiji-gateway-hotel,Nadi,hotel,"A hotel near Nadi International Airport.",https://www.fiji.travel/deals-and-offers/accommodations/fiji-gateway-hotel,false,true
+FJI,nadi,Tanoa Skylodge Hotel,tanoa-skylodge-hotel,Nadi,hotel,"A convenient airport-area hotel and base for exploring Nadi.",https://www.fiji.travel/deals-and-offers/accommodations/tanoa-skylodge-hotel,false,true
+FJI,nadi,Nadi Downtown Hotel,nadi-downtown-hotel,Nadi,hotel,"A centrally located Nadi town accommodation for budget-conscious travellers.",https://www.fiji.travel/deals-and-offers/accommodations/nadi-downtown-hotel,false,true
 FJI,suva,Suva Motor Inn,suva-motor-inn,Suva,hotel,"A city-centre hotel near Thurston Gardens and the Fiji Museum.",https://www.fiji.travel/deals-and-offers/accommodations/suva-motor-inn,false,true
+FJI,suva,Holiday Inn Suva,holiday-inn-suva,Suva,hotel,"A centrally located hotel with harbour views, dining, and access to Suva attractions.",https://www.fiji.travel/deals-and-offers/accommodations/holiday-inn-suva,false,true
+FJI,suva,Toorak Central,toorak-central,Suva,hotel,"A boutique hotel and apartment accommodation in Suva.",https://www.fiji.travel/deals-and-offers/accommodations/toorak-central,false,true
 WSM,apia,Taumeasina Island Resort,taumeasina-island-resort,Apia,resort,"An island resort near Apia.",https://www.samoa.travel/plan-book/samoa-accommodation/taumeasina-island-resort/,false,true
+WSM,apia,Tanoa Tusitala Hotel,tanoa-tusitala-hotel,Apia,hotel,"A hotel in central Apia near the waterfront and business district.",https://www.samoa.travel/plan-book/samoa-accommodation/tanoa-tusitala-hotel/,false,true
+WSM,apia,Talofa Inn,talofa-inn,Apia,hotel,"A town-centre inn in the heart of Apia.",https://www.samoa.travel/plan-book/samoa-accommodation/talofa-inn/,false,true
 WSM,salelologa,Lusia's Lagoon Chalets,lusias-lagoon-chalets,Salelologa,resort,"A lagoon chalet resort within walking distance of Salelologa wharf.",https://www.samoa.travel/plan-book/samoa-accommodation/lusias-lagoon-chalets/,false,true
+WSM,salelologa,Amoa Resort,amoa-resort,Salelologa,resort,"A Savai'i resort about 20 minutes north of Salelologa with lagoon access and dining.",https://www.samoa.travel/plan-book/samoa-accommodation/amoa-resort/,false,true
+WSM,salelologa,Kuki's By The Harbour,kukis-by-the-harbour,Salelologa,hotel,"A harbour accommodation in Salelologa within walking distance of the wharf.",https://www.samoa.travel/plan-book/samoa-accommodation/kukis-by-the-harbour/,false,true
 ASM,pago-pago,Tradewinds Hotel,tradewinds-hotel,Pago Pago,hotel,"A hotel accommodation in American Samoa.",https://www.visitamericansamoa.org/accommodations,false,true
+ASM,pago-pago,Sadie's by the Sea,sadies-by-the-sea,Pago Pago,hotel,"A beachfront hotel in Utulei with access to swimming, snorkelling, and kayaking.",https://www.visitamericansamoa.org/accommodations,false,true
+ASM,pago-pago,Sadie Thompson Inn,sadie-thompson-inn,Pago Pago,hotel,"A historic inn in Fagatogo with rooms and a restaurant.",https://www.visitamericansamoa.org/accommodations,false,true
