@@ -81,19 +81,41 @@ export default function DestinationPage() {
 
   useEffect(() => {
     if (!id) {
-      setError("Destination ID is missing.");
       return;
     }
 
+    let cancelled = false;
+
     fetchDestination(id)
-      .then(setDestination)
-      .catch((requestError: Error) => setError(requestError.message));
+      .then((nextDestination) => {
+        if (!cancelled) {
+          setDestination(nextDestination);
+        }
+      })
+      .catch((requestError: Error) => {
+        if (!cancelled) {
+          setError(requestError.message);
+        }
+      });
+
+    return () => {
+      cancelled = true;
+    };
   }, [id]);
 
   if (error) {
     return (
       <main className="page-shell">
         <p className="error">{error}</p>
+        <Link to="/">Back to destinations</Link>
+      </main>
+    );
+  }
+
+  if (!id) {
+    return (
+      <main className="page-shell">
+        <p className="error">Destination ID is missing.</p>
         <Link to="/">Back to destinations</Link>
       </main>
     );
