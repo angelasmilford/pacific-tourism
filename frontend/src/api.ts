@@ -112,6 +112,41 @@ export async function fetchCountry(slug: string): Promise<Country> {
   return response.json();
 }
 
+export type DashboardMetric = {
+  metric: string;
+  value: number;
+  unit: string;
+  notes: string;
+  source: {
+    name: string;
+    publisher: string;
+    url: string;
+  };
+};
+
+export type DashboardCountryStatistics = {
+  name: string;
+  iso_code: string;
+  year: number;
+  metrics: DashboardMetric[];
+};
+
+export type DashboardStatistics = {
+  countries: DashboardCountryStatistics[];
+};
+
+export async function fetchDashboardStatistics(): Promise<DashboardStatistics> {
+  const response = await fetch(apiUrl("/api/dashboard-statistics/"));
+
+  if (!response.ok) {
+    throw new Error(
+      `Could not load dashboard statistics: ${response.status}`,
+    );
+  }
+
+  return response.json();
+}
+
 export type AssistantResult = {
   title: string;
   content: string;

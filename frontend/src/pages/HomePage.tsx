@@ -1,20 +1,51 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router";
 
-import { fetchDestinations, type Destination } from "../api";
+import {
+  fetchDashboardStatistics,
+  fetchDestinations,
+  type DashboardMetric,
+  type DashboardStatistics,
+  type Destination,
+} from "../api";
 import { getDestinationImage } from "../imageAssets";
+
+
+
+function metricLabel(metric: string): string {
+  return metric
+    .replaceAll("_", " ")
+    .replace(/^./, (letter) => letter.toUpperCase());
+}
+
+function formatMetricValue(metric: DashboardMetric): string {
+  return new Intl.NumberFormat("en-US", {
+    maximumFractionDigits: 0,
+  }).format(metric.value);
+}
 
 export default function HomePage() {
   const [destinations, setDestinations] = useState<Destination[]>([]);
   const [error, setError] = useState("");
   const [searchInput, setSearchInput] = useState("");
   const [search, setSearch] = useState("");
+  const [statistics, setStatistics] =
+    useState<DashboardStatistics | null>(null);
+  const [statisticsError, setStatisticsError] = useState("");
 
   useEffect(() => {
     fetchDestinations(search)
       .then(setDestinations)
       .catch((requestError: Error) => setError(requestError.message));
   }, [search]);
+
+  useEffect(() => {
+    fetchDashboardStatistics()
+      .then(setStatistics)
+      .catch((requestError: Error) =>
+        setStatisticsError(requestError.message),
+      );
+  }, []);
 
   return (
     <main className="page-shell">
@@ -27,6 +58,65 @@ export default function HomePage() {
           </p>
         </div>
       </header>
+
+      {statisticsError && (
+        <p className="error">{statisticsError}</p>
+      )}
+
+      {statistics && (
+        <section className="content-section statistics-section">
+          <div className="section-heading">
+            <div>
+              <p className="eyebrow">Know before you go</p>
+              <h2>Tourism snapshot</h2>
+            </div>
+            <span className="result-count">
+              Latest available figures
+            </span>
+          </div>
+
+          <div className="statistics-grid">
+            {statistics.countries.map((country) => (
+              <article
+                className="statistics-card"
+                key={country.iso_code}
+              >
+                <div className="statistics-card-heading">
+                  <div>
+                    <p className="card-country">Tourism data</p>
+                    <h3>{country.name}</h3>
+                  </div>
+                  <span className="statistics-year">
+                    {country.year}
+                  </span>
+                </div>
+
+                <div className="metric-list">
+                  {country.metrics.map((metric) => (
+                    <div className="metric-row" key={metric.metric}>
+                      <span>{metricLabel(metric.metric)}</span>
+                      <strong>
+                        {formatMetricValue(metric)}
+                      </strong>
+                      <small>{metric.unit}</small>
+
+                      {metric.source.url && (
+                        <a
+                          href={metric.source.url}
+                          target="_blank"
+                          rel="noreferrer"
+                        >
+                          Source ↗
+                        </a>
+                      )}
+                    </div>
+                  ))}
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+      )}
 
       <section className="content-section">
         <div className="section-heading">
