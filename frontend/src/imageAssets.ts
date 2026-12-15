@@ -6,19 +6,39 @@ const destinationImages: Record<string, string> = {
   "pago-pago": "/images/destinations/pago-pago.webp",
 };
 
-const listingImages: Record<string, string> = {
+export type ListingImageType =
+  | "attraction"
+  | "accommodation"
+  | "restaurant"
+  | "activity";
+
+const listingFolders: Record<ListingImageType, string> = {
+  attraction: "attractions",
+  accommodation: "accommodations",
+  restaurant: "restaurants",
+  activity: "activities",
+};
+
+const listingFallbackImages: Record<ListingImageType, string> = {
   attraction: "/images/listings/attraction.webp",
   accommodation: "/images/listings/accommodation.webp",
   restaurant: "/images/listings/restaurant.webp",
   activity: "/images/listings/activity.webp",
 };
 
-export type ListingImageType = keyof typeof listingImages;
-
 export function getDestinationImage(slug: string): string {
   return destinationImages[slug] ?? destinationImages.nadi;
 }
 
-export function getListingImage(type: ListingImageType): string {
-  return listingImages[type];
+export function getListingImage(
+  type: ListingImageType,
+  slug: string,
+): string {
+  return `/images/listings/${listingFolders[type]}/${slug}.webp`;
+}
+
+export function getListingFallbackImage(
+  type: ListingImageType,
+): string {
+  return listingFallbackImages[type];
 }

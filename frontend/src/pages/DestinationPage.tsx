@@ -8,6 +8,7 @@ import {
 } from "../api";
 import {
   getDestinationImage,
+  getListingFallbackImage,
   getListingImage,
   type ListingImageType,
 } from "../imageAssets";
@@ -27,7 +28,15 @@ function ListingCard({
   return (
     <article className="listing-card">
       <div className="listing-card-image">
-        <img src={getListingImage(imageType)} alt="" />
+        <img
+          src={getListingImage(imageType, item.slug)}
+          alt={item.name}
+          onError={(event) => {
+            event.currentTarget.onerror = null;
+            event.currentTarget.src =
+              getListingFallbackImage(imageType);
+          }}
+        />
       </div>
 
       <div className="listing-card-body">
