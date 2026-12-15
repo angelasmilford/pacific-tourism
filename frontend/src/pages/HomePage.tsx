@@ -2,11 +2,11 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router";
 
 import { fetchDestinations, type Destination } from "../api";
+import { getDestinationImage } from "../imageAssets";
 
 export default function HomePage() {
   const [destinations, setDestinations] = useState<Destination[]>([]);
   const [error, setError] = useState("");
-
   const [searchInput, setSearchInput] = useState("");
   const [search, setSearch] = useState("");
 
@@ -17,15 +17,27 @@ export default function HomePage() {
   }, [search]);
 
   return (
-    <main>
-      <header className="hero">
-        <p className="eyebrow">Pacific Compass</p>
-        <h1>Explore the Pacific</h1>
-        <p>Discover destinations across Fiji, Samoa, and American Samoa.</p>
+    <main className="page-shell">
+      <header className="hero home-hero">
+        <div>
+          <p className="eyebrow">Pacific Compass</p>
+          <h1>Explore the Pacific</h1>
+          <p>
+            Discover destinations across Fiji, Samoa, and American Samoa.
+          </p>
+        </div>
       </header>
 
-      <section>
-        <h2>Destinations</h2>
+      <section className="content-section">
+        <div className="section-heading">
+          <div>
+            <p className="eyebrow">Plan your escape</p>
+            <h2>Featured destinations</h2>
+          </div>
+          <span className="result-count">
+            {destinations.length} destinations
+          </span>
+        </div>
 
         {error && <p className="error">{error}</p>}
 
@@ -65,20 +77,39 @@ export default function HomePage() {
         <div className="destination-grid">
           {destinations.map((destination) => (
             <article className="destination-card" key={destination.id}>
-              {destination.is_featured && (
-                <span className="badge">Featured</span>
-              )}
+              <Link
+                className="destination-card-image"
+                to={`/destinations/${destination.id}`}
+              >
+                <img
+                  src={getDestinationImage(destination.slug)}
+                  alt={`${destination.name}, ${destination.country}`}
+                />
 
-              <h3>{destination.name}</h3>
-              <p>{destination.country}</p>
-
-              {destination.location && (
-                <p className="location">{destination.location}</p>
-              )}
-
-              <Link to={`/destinations/${destination.id}`}>
-                View destination
+                {destination.is_featured && (
+                  <span className="badge">Featured</span>
+                )}
               </Link>
+
+              <div className="destination-card-body">
+                <p className="card-country">{destination.country}</p>
+                <h3>{destination.name}</h3>
+
+                {destination.location && (
+                  <p className="location">{destination.location}</p>
+                )}
+
+                {destination.summary && (
+                  <p>{destination.summary}</p>
+                )}
+
+                <Link
+                  className="card-link"
+                  to={`/destinations/${destination.id}`}
+                >
+                  Explore destination →
+                </Link>
+              </div>
             </article>
           ))}
         </div>
