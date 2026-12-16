@@ -62,6 +62,7 @@ INSTALLED_APPS = [
     'django.contrib.postgres',
     'assistant',
     "corsheaders",
+    "rest_framework.authtoken",
 ]
 
 MIDDLEWARE = [
