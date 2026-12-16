@@ -291,6 +291,82 @@ export default function DestinationPage() {
       ) : (
         <EmptySection title="Attractions" />
       )}
+
+            {destination.accommodations.length > 0 ? (
+        <section className="listing-section">
+          <div className="section-heading">
+            <div>
+              <p className="eyebrow">Rest well</p>
+              <h2>Accommodations</h2>
+            </div>
+          </div>
+
+          <div className="listing-grid">
+            {destination.accommodations.map((item) => (
+              <ListingCard
+                key={item.id}
+                item={item}
+                imageType="accommodation"
+                meta={item.accommodation_type}
+              />
+            ))}
+          </div>
+        </section>
+      ) : (
+        <EmptySection title="Accommodations" />
+      )}
+
+      {destination.restaurants.length > 0 ? (
+        <section className="listing-section">
+          <div className="section-heading">
+            <div>
+              <p className="eyebrow">Taste the islands</p>
+              <h2>Restaurants</h2>
+            </div>
+          </div>
+
+          <div className="listing-grid">
+            {destination.restaurants.map((item) => (
+              <ListingCard
+                key={item.id}
+                item={item}
+                imageType="restaurant"
+                meta={`${item.cuisine} · ${item.price_range}`}
+              />
+            ))}
+          </div>
+        </section>
+      ) : (
+        <EmptySection title="Restaurants" />
+      )}
+
+      {destination.activities.length > 0 ? (
+        <section className="listing-section">
+          <div className="section-heading">
+            <div>
+              <p className="eyebrow">Make memories</p>
+              <h2>Activities</h2>
+            </div>
+          </div>
+
+          <div className="listing-grid">
+            {destination.activities.map((item) => (
+              <ListingCard
+                key={item.id}
+                item={item}
+                imageType="activity"
+                meta={
+                  item.duration_minutes
+                    ? `${item.category} · ${item.duration_minutes} minutes`
+                    : item.category
+                }
+              />
+            ))}
+          </div>
+        </section>
+      ) : (
+        <EmptySection title="Activities" />
+      )}
     </main>
   );
 }
