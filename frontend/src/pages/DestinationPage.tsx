@@ -14,6 +14,9 @@ import {
 } from "../imageAssets";
 import DestinationMap from "../components/DestinationMap";
 
+import { saveTripItem } from "../api";
+import { useAuth } from "../AuthContext";
+
 type ListingCardProps = {
   item: TourismItem;
   imageType: ListingImageType;
@@ -25,6 +28,33 @@ function ListingCard({
   imageType,
   meta,
 }: ListingCardProps) {
+  const { user, token } = useAuth();
+  const [isSaving, setIsSaving] = useState(false);
+  const [isSaved, setIsSaved] = useState(false);
+  const [saveError, setSaveError] = useState("");
+
+  async function handleSave() {
+    if (!token) {
+      return;
+    }
+
+    setIsSaving(true);
+    setSaveError("");
+
+    try {
+      await saveTripItem(token, imageType, item.id);
+      setIsSaved(true);
+    } catch (requestError) {
+      setSaveError(
+        requestError instanceof Error
+          ? requestError.message
+          : "Could not save item.",
+      );
+    } finally {
+      setIsSaving(false);
+    }
+  }
+
   return (
     <article className="listing-card">
       <div className="listing-card-image">
@@ -45,16 +75,39 @@ function ListingCard({
         <h3>{item.name}</h3>
         <p>{item.description}</p>
 
-        {item.website_url && (
-          <a
-            className="website-link"
-            href={item.website_url}
-            target="_blank"
-            rel="noreferrer"
-          >
-            View official source →
-          </a>
-        )}
+        <div className="listing-card-actions">
+          {item.website_url && (
+            <a
+              className="website-link"
+              href={item.website_url}
+              target="_blank"
+              rel="noreferrer"
+            >
+              View official source →
+            </a>
+          )}
+
+          {user && token ? (
+            <button
+              className="save-button"
+              type="button"
+              onClick={() => void handleSave()}
+              disabled={isSaving || isSaved}
+            >
+              {isSaving
+                ? "Saving..."
+                : isSaved
+                  ? "Saved to trip"
+                  : "Save to trip"}
+            </button>
+          ) : (
+            <Link className="save-button" to="/login">
+              Log in to save
+            </Link>
+          )}
+        </div>
+
+        {saveError && <p className="error">{saveError}</p>}
       </div>
     </article>
   );
@@ -237,82 +290,6 @@ export default function DestinationPage() {
         </section>
       ) : (
         <EmptySection title="Attractions" />
-      )}
-
-      {destination.accommodations.length > 0 ? (
-        <section className="listing-section">
-          <div className="section-heading">
-            <div>
-              <p className="eyebrow">Rest well</p>
-              <h2>Accommodations</h2>
-            </div>
-          </div>
-
-          <div className="listing-grid">
-            {destination.accommodations.map((item) => (
-              <ListingCard
-                key={item.id}
-                item={item}
-                imageType="accommodation"
-                meta={item.accommodation_type}
-              />
-            ))}
-          </div>
-        </section>
-      ) : (
-        <EmptySection title="Accommodations" />
-      )}
-
-      {destination.restaurants.length > 0 ? (
-        <section className="listing-section">
-          <div className="section-heading">
-            <div>
-              <p className="eyebrow">Taste the islands</p>
-              <h2>Restaurants</h2>
-            </div>
-          </div>
-
-          <div className="listing-grid">
-            {destination.restaurants.map((item) => (
-              <ListingCard
-                key={item.id}
-                item={item}
-                imageType="restaurant"
-                meta={`${item.cuisine} · ${item.price_range}`}
-              />
-            ))}
-          </div>
-        </section>
-      ) : (
-        <EmptySection title="Restaurants" />
-      )}
-
-      {destination.activities.length > 0 ? (
-        <section className="listing-section">
-          <div className="section-heading">
-            <div>
-              <p className="eyebrow">Make memories</p>
-              <h2>Activities</h2>
-            </div>
-          </div>
-
-          <div className="listing-grid">
-            {destination.activities.map((item) => (
-              <ListingCard
-                key={item.id}
-                item={item}
-                imageType="activity"
-                meta={
-                  item.duration_minutes
-                    ? `${item.category} · ${item.duration_minutes} minutes`
-                    : item.category
-                }
-              />
-            ))}
-          </div>
-        </section>
-      ) : (
-        <EmptySection title="Activities" />
       )}
     </main>
   );
