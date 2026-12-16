@@ -864,3 +864,133 @@ body {
     grid-template-columns: 1fr;
   }
 }
+
+.nav-account {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+
+.nav-user {
+  color: #64748b;
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.nav-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.7rem 0.9rem;
+  border: 0;
+  border-radius: 0.7rem;
+  background: #0f766e;
+  color: white;
+  font: inherit;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.auth-page {
+  display: flex;
+  justify-content: center;
+  padding-top: 3rem;
+}
+
+.form-card {
+  width: min(520px, 100%);
+  padding: 2rem;
+  background: white;
+  border: 1px solid #dbe7e4;
+  border-radius: 1rem;
+  box-shadow: 0 12px 30px rgb(15 118 110 / 8%);
+}
+
+.form-card h1 {
+  color: #134e4a;
+  font-size: clamp(2rem, 5vw, 3.5rem);
+}
+
+.auth-form {
+  display: grid;
+  gap: 0.65rem;
+  margin: 1.5rem 0;
+}
+
+.auth-form label {
+  color: #365b59;
+  font-weight: 700;
+}
+
+.auth-form input {
+  min-width: 0;
+  padding: 0.85rem 1rem;
+  border: 1px solid #cbdedb;
+  border-radius: 0.7rem;
+  font: inherit;
+}
+
+.auth-form input:focus {
+  outline: 3px solid rgb(20 184 166 / 20%);
+  border-color: #0f766e;
+}
+
+.auth-form button {
+  margin-top: 0.75rem;
+  padding: 0.85rem 1rem;
+  border: 0;
+  border-radius: 0.7rem;
+  background: #0f766e;
+  color: white;
+  font: inherit;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.auth-form button:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+
+@media (max-width: 700px) {
+  .nav-account {
+    width: 100%;
+  }
+}
+
+.listing-card-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.save-icon-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 1px solid var(--line-color);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--ink-color);
+  font-size: 1.5rem;
+  line-height: 1;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.save-icon-button:hover,
+.save-icon-button.is-saved {
+  border-color: var(--accent-color);
+  color: var(--accent-color);
+}
+
+.save-icon-button:disabled {
+  cursor: default;
+  opacity: 0.8;
+}

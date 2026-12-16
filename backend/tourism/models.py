@@ -1,5 +1,9 @@
 from django.contrib.gis.db import models
 
+from django.conf import settings
+from django.contrib.contenttypes.fields import GenericForeignKey
+from django.contrib.contenttypes.models import ContentType
+
 
 class TimeStampedModel(models.Model):
     created_at = models.DateTimeField(auto_now_add=True)
@@ -219,3 +223,44 @@ class TourismStatistic(TimeStampedModel):
 
     def __str__(self):
         return f"{self.metric} ({self.year})"
+
+class SavedTrip(TimeStampedModel):
+    user = models.OneToOneField(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.CASCADE,
+        related_name="saved_trip",
+    )
+    name = models.CharField(
+        max_length=150,
+        default="My Pacific Trip",
+    )
+
+    def __str__(self):
+        return f"{self.user.username}'s saved trip"
+
+
+class SavedTripItem(TimeStampedModel):
+    trip = models.ForeignKey(
+        SavedTrip,
+        on_delete=models.CASCADE,
+        related_name="items",
+    )
+    content_type = models.ForeignKey(
+        ContentType,
+        on_delete=models.CASCADE,
+    )
+    object_id = models.PositiveIntegerField()
+    content_object = GenericForeignKey(
+        "content_type",
+        "object_id",
+    )
+    position = models.PositiveIntegerField(default=0)
+
+    class Meta:
+        ordering = ["position", "created_at"]
+        constraints = [
+            models.UniqueConstraint(
+                fields=["trip", "content_type", "object_id"],
+                name="unique_saved_trip_item",
+            )
+        ]

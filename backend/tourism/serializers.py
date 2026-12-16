@@ -7,6 +7,7 @@ from .models import (
     Country,
     Destination,
     Restaurant,
+    SavedTripItem,
 )
 
 
@@ -131,3 +132,53 @@ class DestinationSerializer(serializers.ModelSerializer):
             "accommodations", "restaurants", "activities",
             "latitude", "longitude",
         ]
+
+class SavedTripItemSerializer(serializers.ModelSerializer):
+    item_id = serializers.IntegerField(
+        source="object_id",
+        read_only=True,
+    )
+    kind = serializers.SerializerMethodField()
+    name = serializers.SerializerMethodField()
+    slug = serializers.SerializerMethodField()
+    description = serializers.SerializerMethodField()
+    website_url = serializers.SerializerMethodField()
+    destination = serializers.SerializerMethodField()
+    location = serializers.SerializerMethodField()
+
+    class Meta:
+        model = SavedTripItem
+        fields = [
+            "id",
+            "item_id",
+            "kind",
+            "name",
+            "slug",
+            "description",
+            "website_url",
+            "destination",
+            "location",
+            "position",
+        ]
+
+    def get_kind(self, obj):
+        return obj.content_type.model
+
+    def get_name(self, obj):
+        return obj.content_object.name
+
+    def get_slug(self, obj):
+        return obj.content_object.slug
+
+    def get_description(self, obj):
+        return obj.content_object.description
+
+    def get_website_url(self, obj):
+        return obj.content_object.website_url
+
+    def get_destination(self, obj):
+        return obj.content_object.destination.name
+
+    def get_location(self, obj):
+        location = obj.content_object.location
+        return str(location) if location else None

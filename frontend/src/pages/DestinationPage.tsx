@@ -3,6 +3,7 @@ import { Link, useParams } from "react-router";
 
 import {
   fetchDestination,
+  saveTripItem,
   type Destination,
   type TourismItem,
 } from "../api";
@@ -13,6 +14,8 @@ import {
   type ListingImageType,
 } from "../imageAssets";
 import DestinationMap from "../components/DestinationMap";
+
+import { useAuth } from "../AuthContext";
 
 type ListingCardProps = {
   item: TourismItem;
@@ -25,6 +28,33 @@ function ListingCard({
   imageType,
   meta,
 }: ListingCardProps) {
+  const { user, token } = useAuth();
+  const [isSaving, setIsSaving] = useState(false);
+  const [isSaved, setIsSaved] = useState(false);
+  const [saveError, setSaveError] = useState("");
+
+  async function handleSave() {
+    if (!token) {
+      return;
+    }
+
+    setIsSaving(true);
+    setSaveError("");
+
+    try {
+      await saveTripItem(token, imageType, item.id);
+      setIsSaved(true);
+    } catch (requestError) {
+      setSaveError(
+        requestError instanceof Error
+          ? requestError.message
+          : "Could not save item.",
+      );
+    } finally {
+      setIsSaving(false);
+    }
+  }
+
   return (
     <article className="listing-card">
       <div className="listing-card-image">
@@ -45,16 +75,46 @@ function ListingCard({
         <h3>{item.name}</h3>
         <p>{item.description}</p>
 
-        {item.website_url && (
-          <a
-            className="website-link"
-            href={item.website_url}
-            target="_blank"
-            rel="noreferrer"
-          >
-            View official source →
-          </a>
-        )}
+        <div className="listing-card-actions">
+          {item.website_url && (
+            <a
+              className="website-link"
+              href={item.website_url}
+              target="_blank"
+              rel="noreferrer"
+            >
+              View official source →
+            </a>
+          )}
+
+          {user && token ? (
+            <button
+              className={`save-icon-button ${
+                isSaved ? "is-saved" : ""
+              }`}
+              type="button"
+              onClick={() => void handleSave()}
+              disabled={isSaving || isSaved}
+              aria-label={
+                isSaved ? "Saved to trip" : "Save to trip"
+              }
+              title={isSaved ? "Saved to trip" : "Save to trip"}
+            >
+              {isSaving ? "…" : isSaved ? "♥" : "♡"}
+            </button>
+          ) : (
+            <Link
+              className="save-icon-button"
+              to="/login"
+              aria-label="Log in to save"
+              title="Log in to save"
+            >
+              ♡
+            </Link>
+          )}
+        </div>
+
+        {saveError && <p className="error">{saveError}</p>}
       </div>
     </article>
   );
