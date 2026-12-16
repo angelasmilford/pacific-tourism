@@ -7,6 +7,7 @@ from .models import (
     Country,
     Destination,
     Restaurant,
+    SavedTripItem,
 )
 
 
@@ -131,3 +132,57 @@ class DestinationSerializer(serializers.ModelSerializer):
             "accommodations", "restaurants", "activities",
             "latitude", "longitude",
         ]
+
+
+class SavedTripItemSerializer(serializers.ModelSerializer):
+    item_id = serializers.IntegerField(
+        source="object_id",
+        read_only=True,
+    )
+    kind = serializers.SerializerMethodField()
+    name = serializers.SerializerMethodField()
+    slug = serializers.SerializerMethodField()
+    description = serializers.SerializerMethodField()
+    website_url = serializers.SerializerMethodField()
+    destination = serializers.SerializerMethodField()
+    location = serializers.SerializerMethodField()
+
+    class Meta:
+        model = SavedTripItem
+        fields = [
+            "id",
+            "item_id",
+            "kind",
+            "name",
+            "slug",
+            "description",
+            "website_url",
+            "destination",
+            "location",
+            "position",
+        ]
+
+    def get_object(self, obj):
+        return obj.content_object
+
+    def get_kind(self, obj):
+        return obj.content_type.model
+
+    def get_name(self, obj):
+        return self.get_object(obj).name
+
+    def get_slug(self, obj):
+        return self.get_object(obj).slug
+
+    def get_description(self, obj):
+        return self.get_object(obj).description
+
+    def get_website_url(self, obj):
+        return self.get_object(obj).website_url
+
+    def get_destination(self, obj):
+        return self.get_object(obj).destination.name
+
+    def get_location(self, obj):
+        item = self.get_object(obj)
+        return str(item.location) if item.location else None

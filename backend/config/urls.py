@@ -7,4 +7,5 @@ urlpatterns = [
     path("api/", include("tourism.urls")),
     path("api/assistant/", include("assistant.urls")),
     path("api-auth/", include("rest_framework.urls")),
+    path("api/auth/", include("accounts.urls")),
 ]
