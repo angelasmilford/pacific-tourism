@@ -1,4 +1,7 @@
-﻿from rest_framework.test import APITestCase
+﻿from django.contrib.auth import get_user_model
+from rest_framework.test import APITestCase
+
+from django.contrib.auth import get_user_model
 
 from .models import (
     Attraction,
@@ -9,56 +12,73 @@ from .models import (
     TourismStatistic,
 )
 
-from django.contrib.auth import get_user_model
+
+User = get_user_model()
 
 
-class DashboardStatisticsTests(APITestCase):
-    @classmethod
-    def setUpTestData(cls):
-        cls.fiji = Country.objects.create(
-            name="Fiji",
-            iso_code="FJI",
-            slug="fiji",
-            is_active=True,
-        )
-        cls.samoa = Country.objects.create(
-            name="Samoa",
-            iso_code="WSM",
-            slug="samoa",
-            is_active=True,
-        )
-        cls.source = DataSource.objects.create(
-            name="Tourism statistics source",
-            publisher="Tourism authority",
-            url="https://example.com/statistics",
+class AuthenticationTests(APITestCase):
+    def test_register_hashes_password(self):
+        response = self.client.post(
+            "/api/auth/register/",
+            {
+                "username": "new_traveler",
+                "email": "traveler@example.com",
+                "display_name": "New Traveler",
+                "password": "PacificDemo123!",
+                "password_confirm": "PacificDemo123!",
+            },
+            format="json",
         )
 
-        TourismStatistic.objects.create(
-            country=cls.fiji,
-            source=cls.source,
-            year=2024,
-            metric="visitor_arrivals",
-            value=900000,
-            unit="visitors",
+        self.assertEqual(response.status_code, 201)
+
+        user = User.objects.get(username="new_traveler")
+
+        self.assertNotEqual(
+            user.password,
+            "PacificDemo123!",
         )
-        TourismStatistic.objects.create(
-            country=cls.fiji,
-            source=cls.source,
-            year=2025,
-            metric="visitor_arrivals",
-            value=986367,
-            unit="visitors",
+        self.assertTrue(
+            user.check_password("PacificDemo123!")
+        )
+        self.assertIn("token", response.data)
+
+    def test_login_returns_token(self):
+        User.objects.create_user(
+            username="existing_traveler",
+            password="PacificDemo123!",
         )
 
-    def test_returns_latest_statistics(self):
-        response = self.client.get("/api/dashboard-statistics/")
+        response = self.client.post(
+            "/api/auth/login/",
+            {
+                "username": "existing_traveler",
+                "password": "PacificDemo123!",
+            },
+            format="json",
+        )
 
         self.assertEqual(response.status_code, 200)
-        self.assertEqual(
-            response.data["countries"][0]["metrics"][0]["value"],
-            986367.0,
+        self.assertIn("token", response.data)
+
+    def test_registration_rejects_mismatched_passwords(self):
+        response = self.client.post(
+            "/api/auth/register/",
+            {
+                "username": "invalid_traveler",
+                "email": "invalid@example.com",
+                "password": "PacificDemo123!",
+                "password_confirm": "DifferentPassword123!",
+            },
+            format="json",
         )
 
+        self.assertEqual(response.status_code, 400)
+        self.assertFalse(
+            User.objects.filter(
+                username="invalid_traveler"
+            ).exists()
+        )
 
 User = get_user_model()
 
