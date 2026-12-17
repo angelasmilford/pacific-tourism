@@ -19,6 +19,10 @@ export default function RegisterPage() {
   const [error, setError] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
 
+  const [showPassword, setShowPassword] = useState(false);
+  const [showPasswordConfirm, setShowPasswordConfirm] =
+    useState(false);
+
   function updateField(
     field: keyof typeof form,
     value: string,
@@ -29,7 +33,9 @@ export default function RegisterPage() {
     }));
   }
 
-  async function handleSubmit(event: FormEvent) {
+  async function handleSubmit(
+    event: FormEvent<HTMLFormElement>,
+  ) {
     event.preventDefault();
     setError("");
 
@@ -115,35 +121,62 @@ export default function RegisterPage() {
           />
 
           <label htmlFor="register-password">Password</label>
-          <input
-            id="register-password"
-            type="password"
-            value={form.password}
-            onChange={(event) =>
-              updateField("password", event.target.value)
-            }
-            autoComplete="new-password"
-            minLength={8}
-            required
-          />
+
+          <div className="password-input">
+            <input
+              id="register-password"
+              type={showPassword ? "text" : "password"}
+              value={form.password}
+              onChange={(event) =>
+                updateField("password", event.target.value)
+              }
+              autoComplete="new-password"
+              minLength={8}
+              required
+            />
+
+            <button
+              className="password-toggle"
+              type="button"
+              onClick={() => setShowPassword((visible) => !visible)}
+              aria-label={showPassword ? "Hide password" : "Show password"}
+            >
+              {showPassword ? "🙈" : "👁"}
+            </button>
+          </div>
 
           <label htmlFor="register-password-confirm">
             Confirm password
           </label>
-          <input
-            id="register-password-confirm"
-            type="password"
-            value={form.password_confirm}
-            onChange={(event) =>
-              updateField(
-                "password_confirm",
-                event.target.value,
-              )
-            }
-            autoComplete="new-password"
-            minLength={8}
-            required
-          />
+
+          <div className="password-input">
+            <input
+              id="register-password-confirm"
+              type={showPasswordConfirm ? "text" : "password"}
+              value={form.password_confirm}
+              onChange={(event) =>
+                updateField("password_confirm", event.target.value)
+              }
+              autoComplete="new-password"
+              minLength={8}
+              required
+            />
+
+            <button
+              className="password-toggle"
+              type="button"
+              onClick={() =>
+                setShowPasswordConfirm((visible) => !visible)
+              }
+              aria-label={
+                showPasswordConfirm
+                  ? "Hide confirmation password"
+                  : "Show confirmation password"
+              }
+            >
+              {showPasswordConfirm ? "🙈" : "👁"}
+            </button>
+          </div>
 
           <button type="submit" disabled={isSubmitting}>
             {isSubmitting

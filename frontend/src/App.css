@@ -652,10 +652,11 @@ body {
 .site-header {
   position: sticky;
   top: 0;
-  z-index: 20;
+  z-index: 2000;
   background: rgb(245 248 247 / 92%);
   border-bottom: 1px solid #dbe7e4;
   backdrop-filter: blur(14px);
+  isolation: isolate;
 }
 
 .site-nav {
@@ -993,4 +994,155 @@ body {
 .save-icon-button:disabled {
   cursor: default;
   opacity: 0.8;
+}
+
+
+/* MR-8 responsive header layout */
+@media (max-width: 900px) {
+  .site-nav {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      "brand assistant"
+      "links links"
+      "account account";
+    align-items: center;
+    gap: 0.75rem 1rem;
+  }
+
+  .brand {
+    grid-area: brand;
+    min-width: 0;
+  }
+
+  .nav-assistant {
+    grid-area: assistant;
+    justify-self: end;
+    white-space: nowrap;
+  }
+
+  .site-nav-links {
+    grid-area: links;
+    width: auto;
+    min-width: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1rem;
+  }
+
+  .site-nav-links a {
+    white-space: nowrap;
+  }
+
+  .nav-account {
+    grid-area: account;
+    width: auto;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: nowrap;
+    gap: 0.75rem;
+  }
+
+  .nav-user {
+    max-width: 16rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 600px) {
+  .site-nav {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "brand"
+      "assistant"
+      "links"
+      "account";
+    gap: 0.65rem;
+  }
+
+  .nav-assistant {
+    justify-self: start;
+  }
+
+  .site-nav-links {
+    width: 100%;
+    gap: 0.5rem 0.8rem;
+  }
+
+  .nav-account {
+    width: 100%;
+    justify-content: flex-start;
+    flex-wrap: nowrap;
+  }
+
+  .nav-user {
+    max-width: calc(100vw - 8rem);
+  }
+}
+
+.nav-account .nav-button {
+  color: white;
+}
+
+.nav-account .nav-button:hover {
+  background: #115e59;
+}
+
+
+.password-input {
+  position: relative;
+  width: 100%;
+}
+
+.password-input input {
+  width: 100%;
+  box-sizing: border-box;
+  padding-right: 3.5rem;
+}
+
+.auth-form .password-toggle {
+  position: absolute;
+  top: 50%;
+  right: 0.65rem;
+  z-index: 1;
+  width: 2rem;
+  height: 2rem;
+  margin: 0;
+  padding: 0;
+  transform: translateY(-50%);
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: #365b59;
+  font: inherit;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.auth-form .password-toggle:hover {
+  background: #e2efec;
+  color: #0f766e;
+}
+
+
+.auth-form .password-toggle {
+  position: absolute;
+  top: 50%;
+  right: 0.65rem;
+  z-index: 1;
+  width: 2rem;
+  height: 2rem;
+  margin: 0;
+  padding: 0;
+  transform: translateY(-50%);
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: #365b59;
+  font: inherit;
+  line-height: 1;
+  cursor: pointer;
 }
